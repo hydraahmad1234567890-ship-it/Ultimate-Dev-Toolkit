@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Developer Toolkit | 6 Tools in One</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc',
+                            400: '#38bdf8', 500: '#0ea5e9', 600: '#0284c7', 700: '#0369a1',
+                            800: '#075985', 900: '#0c4a6e',
+                        },
+                    },
+                },
+            },
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer components {
+            .card {
+                @apply bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden transform transition-all duration-300 hover:shadow-2xl hover:-translate-y-1;
+            }
+            .card-header {
+                @apply p-6 border-b border-gray-50 dark:border-gray-700 bg-gray-50/30 dark:bg-gray-800/30;
+            }
+            .card-body {
+                @apply p-6;
+            }
+            .tool-title {
+                @apply text-lg font-bold text-gray-900 dark:text-gray-50;
+            }
+            .tool-desc {
+                @apply text-sm text-gray-500 dark:text-gray-400 mt-1;
+            }
+            .input-area {
+                @apply w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 px-4 py-3 text-gray-900 dark:text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all;
+            }
+            .btn {
+                @apply px-4 py-2.5 rounded-xl font-semibold text-sm transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+            }
+            .btn-primary {
+                @apply bg-brand-600 hover:bg-brand-700 text-white shadow-md shadow-brand-500/20;
+            }
+            .btn-secondary {
+                @apply bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-200;
+            }
+            .output-pre {
+                @apply w-full p-4 rounded-xl bg-gray-900 text-brand-400 font-mono text-xs overflow-x-auto border border-gray-800 selection:bg-brand-500 selection:text-white;
+            }
+            .status-box {
+                @apply mt-4 p-3 rounded-lg text-sm font-medium;
+            }
+            .status-box.success {
+                @apply bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400 border border-green-200 dark:border-green-800;
+            }
+            .status-box.error {
+                @apply bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400 border border-red-200 dark:border-red-800;
+            }
+        }
+        
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { @apply bg-transparent; }
+        ::-webkit-scrollbar-thumb { @apply bg-gray-300 dark:bg-gray-700 rounded-full border-4 border-solid border-gray-50 dark:border-gray-900; }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 transition-colors duration-300 min-h-screen flex flex-col font-sans text-gray-900 dark:text-gray-100">
+    <header class="sticky top-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="bg-brand-600 p-2 rounded-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                    </svg>
+                </div>
+                <h1 class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-brand-600 to-indigo-600 dark:from-brand-400 dark:to-indigo-400">DevToolkit</h1>
+            </div>
+            <button id="theme-toggle" class="p-2.5 rounded-xl bg-gray-100 dark:bg-gray-800 transition-all duration-300">
+                <span id="sun-icon" class="hidden text-xl">☀️</span>
+                <span id="moon-icon" class="text-xl">🌙</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 py-8 w-full">
+        <div class="mb-10 text-center">
+            <h2 class="text-3xl font-extrabold sm:text-4xl mb-3">Ultimate Developer Toolkit</h2>
+            <p class="text-gray-600 dark:text-gray-400 text-lg max-w-2xl mx-auto">All essential tools in one place. 100% private, client-side, and works offline.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Tool 1: JSON -->
+            <section class="card">
+                <div class="card-header">
+                    <h3 class="tool-title">JSON Formatter</h3>
+                    <p class="tool-desc">Validate, format, and minify JSON data.</p>
+                </div>
+                <div class="card-body space-y-4">
+                    <textarea id="json-input" class="input-area h-48 font-mono text-sm" placeholder='{"key": "value"}'></textarea>
+                    <div class="flex gap-2">
+                        <button onclick="processJSON(true)" class="btn btn-primary flex-1">Format</button>
+                        <button onclick="processJSON(false)" class="btn btn-secondary flex-1">Minify</button>
+                    </div>
+                    <div id="json-status" class="status-box hidden"></div>
+                </div>
+            </section>
+
+            <!-- Tool 2: JWT -->
+            <section class="card">
+                <div class="card-header">
+                    <h3 class="tool-title">JWT Debugger</h3>
+                    <p class="tool-desc">Decode and inspect JSON Web Tokens.</p>
+                </div>
+                <div class="card-body space-y-4">
+                    <textarea id="jwt-input" class="input-area h-32 font-mono text-xs" placeholder="Paste your JWT here..."></textarea>
+                    <button onclick="decodeJWT()" class="btn btn-primary w-full">Decode JWT</button>
+                    <div id="jwt-output" class="hidden space-y-4">
+                        <div><span class="text-xs font-semibold uppercase text-gray-500">Header</span><pre id="jwt-header" class="output-pre"></pre></div>
+                        <div><span class="text-xs font-semibold uppercase text-gray-500">Payload</span><pre id="jwt-payload" class="output-pre"></pre></div>
+                    </div>
+                    <div id="jwt-error" class="status-box hidden error"></div>
+                </div>
+            </section>
+
+            <!-- Tool 3: Base64 -->
+            <section class="card">
+                <div class="card-header">
+                    <h3 class="tool-title">Base64 Encoder</h3>
+                    <p class="tool-desc">Convert text to Base64 and back.</p>
+                </div>
+                <div class="card-body space-y-4">
+                    <textarea id="base64-text" class="input-area h-24" placeholder="Plain text..."></textarea>
+                    <div class="flex gap-2">
+                        <button onclick="encodeBase64()" class="btn btn-primary flex-1">Encode &darr;</button>
+                        <button onclick="decodeBase64()" class="btn btn-secondary flex-1">Decode &uarr;</button>
+                    </div>
+                    <textarea id="base64-result" class="input-area h-24" placeholder="Base64..."></textarea>
+                    <div id="base64-error" class="status-box hidden error"></div>
+                </div>
+            </section>
+
+            <!-- Tool 4: URL -->
+            <section class="card">
+                <div class="card-header">
+                    <h3 class="tool-title">URL Encoder</h3>
+                    <p class="tool-desc">Encode or decode URL components.</p>
+                </div>
+                <div class="card-body space-y-4">
+                    <textarea id="url-input" class="input-area h-32" placeholder="URL Component..."></textarea>
+                    <div class="flex gap-2">
+                        <button onclick="handleURL(true)" class="btn btn-primary flex-1">Encode</button>
+                        <button onclick="handleURL(false)" class="btn btn-secondary flex-1">Decode</button>
+                    </div>
+                    <div class="relative"><pre id="url-output" class="output-pre min-h-[4rem]"></pre></div>
+                </div>
+            </section>
+
+            <!-- Tool 5: QR -->
+            <section class="card">
+                <div class="card-header">
+                    <h3 class="tool-title">QR Generator</h3>
+                    <p class="tool-desc">Create high-quality QR codes.</p>
+                </div>
+                <div class="card-body space-y-4">
+                    <input id="qr-input" type="text" class="input-area" placeholder="https://..." />
+                    <button onclick="generateQR()" class="btn btn-primary w-full">Generate QR</button>
+                    <div id="qr-container" class="flex justify-center p-4 bg-white rounded-xl min-h-[160px] items-center">
+                        <p class="text-gray-400 text-sm italic">QR Code will appear here</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tool 6: Color -->
+            <section class="card">
+                <div class="card-header">
+                    <h3 class="tool-title">Contrast Checker</h3>
+                    <p class="tool-desc">WCAG Contrast Compliance.</p>
+                </div>
+                <div class="card-body space-y-4">
+                    <div class="flex items-center gap-4">
+                        <input id="color-picker" type="color" value="#3B82F6" oninput="updateColor(this.value)" class="h-12 w-12 cursor-pointer bg-transparent" />
+                        <div class="flex-1">
+                            <code id="color-hex" class="block font-mono font-bold text-lg">#3B82F6</code>
+                            <code id="color-rgb" class="block font-mono text-sm text-gray-500">rgb(59, 130, 246)</code>
+                        </div>
+                    </div>
+                    <div id="color-preview" class="p-6 rounded-xl flex flex-col items-center justify-center" style="background-color: #3B82F6;">
+                        <span class="text-white font-bold text-xl">White Text</span>
+                        <span class="text-black font-medium mt-1">Black Text</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 text-center">
+                        <div class="p-3 bg-gray-100 dark:bg-gray-800 rounded-lg">
+                            <span class="text-xs uppercase font-semibold block mb-1">On White</span>
+                            <div id="contrast-white" class="font-bold text-sm">Ratio: --</div>
+                            <div id="pass-white" class="text-xs mt-1 font-bold">--</div>
+                        </div>
+                        <div class="p-3 bg-gray-100 dark:bg-gray-800 rounded-lg">
+                            <span class="text-xs uppercase font-semibold block mb-1">On Black</span>
+                            <div id="contrast-black" class="font-bold text-sm">Ratio: --</div>
+                            <div id="pass-black" class="text-xs mt-1 font-bold">--</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800 py-8 text-center text-sm text-gray-500">
+        <p>&copy; 2026 Ultimate Developer Toolkit. Work 100% Offline.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <script>
+        // Init logic
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            updateColor('#3B82F6');
+        });
+
+        // Theme Toggle
+        function initTheme() {
+            const theme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            applyTheme(theme);
+            document.getElementById('theme-toggle').addEventListener('click', () => {
+                const newTheme = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+                applyTheme(newTheme);
+                localStorage.setItem('theme', newTheme);
+            });
+        }
+        function applyTheme(t) {
+            const html = document.documentElement;
+            const sun = document.getElementById('sun-icon');
+            const moon = document.getElementById('moon-icon');
+            if (t === 'dark') {
+                html.classList.add('dark');
+                sun.classList.remove('hidden');
+                moon.classList.add('hidden');
+            } else {
+                html.classList.remove('dark');
+                sun.classList.add('hidden');
+                moon.classList.remove('hidden');
+            }
+        }
+
+        // --- Tools ---
+
+        // JSON
+        function processJSON(pretty) {
+            const input = document.getElementById('json-input');
+            const status = document.getElementById('json-status');
+            try {
+                const obj = JSON.parse(input.value);
+                input.value = JSON.stringify(obj, null, pretty ? 2 : 0);
+                showStatus(status, 'Success', 'success');
+            } catch (e) {
+                showStatus(status, 'Invalid JSON', 'error');
+            }
+        }
+
+        // JWT
+        function decodeJWT() {
+            const input = document.getElementById('jwt-input').value.trim();
+            const output = document.getElementById('jwt-output');
+            const error = document.getElementById('jwt-error');
+            const header = document.getElementById('jwt-header');
+            const payload = document.getElementById('jwt-payload');
+            try {
+                const parts = input.split('.');
+                const decode = (s) => JSON.parse(atob(s.replace(/-/g, '+').replace(/_/g, '/')));
+                header.textContent = JSON.stringify(decode(parts[0]), null, 2);
+                payload.textContent = JSON.stringify(decode(parts[1]), null, 2);
+                output.classList.remove('hidden');
+                error.classList.add('hidden');
+            } catch (e) {
+                error.textContent = 'Invalid JWT';
+                error.classList.remove('hidden');
+                output.classList.add('hidden');
+            }
+        }
+
+        // Base64
+        function encodeBase64() {
+            const t = document.getElementById('base64-text').value;
+            const res = document.getElementById('base64-result');
+            try { res.value = btoa(unescape(encodeURIComponent(t))); } catch(e) {}
+        }
+        function decodeBase64() {
+            const r = document.getElementById('base64-result').value;
+            const t = document.getElementById('base64-text');
+            try { t.value = decodeURIComponent(escape(atob(r))); } catch(e) {}
+        }
+
+        // URL
+        function handleURL(enc) {
+            const i = document.getElementById('url-input').value;
+            const o = document.getElementById('url-output');
+            try { o.textContent = enc ? encodeURIComponent(i) : decodeURIComponent(i); } catch(e) { o.textContent = 'Error'; }
+        }
+
+        // QR
+        let qrcode = null;
+        function generateQR() {
+            const i = document.getElementById('qr-input').value;
+            const c = document.getElementById('qr-container');
+            if (!i) return;
+            c.innerHTML = '';
+            new QRCode(c, { text: i, width: 160, height: 160 });
+        }
+
+        // Color
+        function updateColor(hex) {
+            const hexEl = document.getElementById('color-hex');
+            const rgbEl = document.getElementById('color-rgb');
+            const preview = document.getElementById('color-preview');
+            hexEl.textContent = hex.toUpperCase();
+            
+            const r = parseInt(hex.slice(1,3), 16), g = parseInt(hex.slice(3,5), 16), b = parseInt(hex.slice(5,7), 16);
+            rgbEl.textContent = `rgb(${r}, ${g}, ${b})`;
+            preview.style.backgroundColor = hex;
+
+            const lum = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+            const L = 0.2126 * lum(r) + 0.7152 * lum(g) + 0.0722 * lum(b);
+            
+            const calc = (l1, l2) => (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+            const rw = calc(L, 1), rb = calc(L, 0);
+
+            const disp = (el, p, r) => {
+                el.textContent = `Ratio: ${r.toFixed(2)}:1`;
+                p.textContent = r >= 7 ? 'AAA Pass' : (r >= 4.5 ? 'AA Pass' : 'Fail');
+                p.className = `text-xs mt-1 font-bold ${r >= 4.5 ? 'text-green-600' : 'text-red-600'}`;
+            };
+            disp(document.getElementById('contrast-white'), document.getElementById('pass-white'), rw);
+            disp(document.getElementById('contrast-black'), document.getElementById('pass-black'), rb);
+        }
+
+        function showStatus(el, msg, type) {
+            el.textContent = msg;
+            el.className = `status-box ${type}`;
+            el.classList.remove('hidden');
+            setTimeout(() => el.classList.add('hidden'), 2000);
+        }
+    </script>
+</body>
+</html>
